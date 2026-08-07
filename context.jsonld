@@ -1,0 +1,45 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "sc": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "geocr": "http://mlcommons.org/croissant/geo/",
+    "dct": "http://purl.org/dc/terms/",
+    "hazcr": "https://gaia-hazlab.github.io/geocroissant-hazards/",
+
+    "SeismicWaveformSet": "hazcr:SeismicWaveformSet",
+    "HazardEvent": "hazcr:HazardEvent",
+    "SensorDatacube": "hazcr:SensorDatacube",
+
+    "networkCode": "hazcr:networkCode",
+    "stationCode": "hazcr:stationCode",
+    "channelCode": "hazcr:channelCode",
+    "locationCode": "hazcr:locationCode",
+    "samplingRateHz": "hazcr:samplingRateHz",
+    "componentOrder": "hazcr:componentOrder",
+    "dimensionOrder": "hazcr:dimensionOrder",
+    "traceCategory": "hazcr:traceCategory",
+    "instrumentMetadata": { "@id": "hazcr:instrumentMetadata", "@type": "@id" },
+    "seisbenchCompatible": "hazcr:seisbenchCompatible",
+
+    "eventType": "hazcr:eventType",
+    "originTime": { "@id": "hazcr:originTime", "@type": "sc:DateTime" },
+    "sourceLatitudeDeg": "hazcr:sourceLatitudeDeg",
+    "sourceLongitudeDeg": "hazcr:sourceLongitudeDeg",
+    "sourceDepthKm": "hazcr:sourceDepthKm",
+    "magnitude": "hazcr:magnitude",
+    "magnitudeType": "hazcr:magnitudeType",
+    "triggeredBy": { "@id": "hazcr:triggeredBy", "@type": "@id" },
+    "labelMethod": "hazcr:labelMethod",
+    "catalogSource": { "@id": "hazcr:catalogSource", "@type": "@id" },
+
+    "sensorModality": "hazcr:sensorModality",
+    "groupPath": "hazcr:groupPath",
+    "timeDimension": "hazcr:timeDimension",
+    "timeAlignment": "hazcr:timeAlignment",
+    "aoiGeometry": { "@id": "hazcr:aoiGeometry", "@type": "@id" },
+    "stagingTool": "hazcr:stagingTool",
+    "stagingCommand": "hazcr:stagingCommand"
+  }
+}

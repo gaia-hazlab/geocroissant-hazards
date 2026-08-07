@@ -1,0 +1,91 @@
+@prefix hazcr: <https://gaia-hazlab.github.io/geocroissant-hazards/> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sc:    <https://schema.org/> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+
+<https://gaia-hazlab.github.io/geocroissant-hazards/>
+    a owl:Ontology ;
+    dct:title "GeoCroissant-Hazards extension vocabulary" ;
+    dct:description "Terms for describing geohazard ML datasets (seismic waveforms, hazard event labels, multi-sensor datacubes) as an extension to Croissant and GeoCroissant." ;
+    dct:creator "GAIA Hazlab" ;
+    owl:versionInfo "0.1" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> .
+
+# --- Classes ---
+
+hazcr:SeismicWaveformSet a rdfs:Class ;
+    rdfs:label "SeismicWaveformSet" ;
+    rdfs:comment "A collection of geophysical waveform traces with station and trace metadata, typically a SeisBench-format metadata.csv + waveforms.hdf5 pair." .
+
+hazcr:HazardEvent a rdfs:Class ;
+    rdfs:label "HazardEvent" ;
+    rdfs:comment "A cataloged hazard occurrence (earthquake, landslide, debris flow, ...) usable as a machine-learning label." .
+
+hazcr:SensorDatacube a rdfs:Class ;
+    rdfs:label "SensorDatacube" ;
+    rdfs:comment "A multi-sensor datacube clipped to an area of interest, e.g. a Zarr store holding an xarray DataTree with one group per sensor product." .
+
+# --- Waveform / station properties ---
+
+hazcr:networkCode a rdf:Property ; rdfs:label "networkCode" ;
+    rdfs:comment "FDSN network code (SeisBench: station_network_code)." ; sc:rangeIncludes sc:Text .
+hazcr:stationCode a rdf:Property ; rdfs:label "stationCode" ;
+    rdfs:comment "Station code (SeisBench: station_code)." ; sc:rangeIncludes sc:Text .
+hazcr:channelCode a rdf:Property ; rdfs:label "channelCode" ;
+    rdfs:comment "SEED channel code, e.g. HHZ (SeisBench: trace_channel)." ; sc:rangeIncludes sc:Text .
+hazcr:locationCode a rdf:Property ; rdfs:label "locationCode" ;
+    rdfs:comment "SEED location code (SeisBench: station_location_code)." ; sc:rangeIncludes sc:Text .
+hazcr:samplingRateHz a rdf:Property ; rdfs:label "samplingRateHz" ;
+    rdfs:comment "Sampling rate in Hz (SeisBench: trace_sampling_rate_hz)." ; sc:rangeIncludes sc:Number .
+hazcr:componentOrder a rdf:Property ; rdfs:label "componentOrder" ;
+    rdfs:comment "Component order of multi-component traces, e.g. ZNE (SeisBench data_format: component_order)." ; sc:rangeIncludes sc:Text .
+hazcr:dimensionOrder a rdf:Property ; rdfs:label "dimensionOrder" ;
+    rdfs:comment "Array dimension order, e.g. CW for channel x sample (SeisBench data_format: dimension_order)." ; sc:rangeIncludes sc:Text .
+hazcr:traceCategory a rdf:Property ; rdfs:label "traceCategory" ;
+    rdfs:comment "What the trace records: earthquake, landslide, debris_flow, noise, ... (SeisBench: trace_category)." ; sc:rangeIncludes sc:Text .
+hazcr:instrumentMetadata a rdf:Property ; rdfs:label "instrumentMetadata" ;
+    rdfs:comment "Link to instrument/response metadata (FDSN StationXML or equivalent)." ; sc:rangeIncludes sc:URL .
+hazcr:seisbenchCompatible a rdf:Property ; rdfs:label "seisbenchCompatible" ;
+    rdfs:comment "True if the resource can be opened directly with seisbench.data.WaveformDataset." ; sc:rangeIncludes sc:Boolean .
+
+# --- Hazard event (label) properties ---
+
+hazcr:eventType a rdf:Property ; rdfs:label "eventType" ;
+    rdfs:comment "One of: earthquake, landslide, debris_flow, rockfall, lahar, avalanche, flood, thunderquake, subsidence, other." ; sc:rangeIncludes sc:Text .
+hazcr:originTime a rdf:Property ; rdfs:label "originTime" ;
+    rdfs:comment "Event origin or onset time (UTC)." ; sc:rangeIncludes sc:DateTime .
+hazcr:sourceLatitudeDeg a rdf:Property ; rdfs:label "sourceLatitudeDeg" ;
+    rdfs:comment "Source latitude in decimal degrees (SeisBench: source_latitude_deg)." ; sc:rangeIncludes sc:Number .
+hazcr:sourceLongitudeDeg a rdf:Property ; rdfs:label "sourceLongitudeDeg" ;
+    rdfs:comment "Source longitude in decimal degrees (SeisBench: source_longitude_deg)." ; sc:rangeIncludes sc:Number .
+hazcr:sourceDepthKm a rdf:Property ; rdfs:label "sourceDepthKm" ;
+    rdfs:comment "Source depth in km where meaningful (SeisBench: source_depth_km)." ; sc:rangeIncludes sc:Number .
+hazcr:magnitude a rdf:Property ; rdfs:label "magnitude" ;
+    rdfs:comment "Event magnitude or size measure." ; sc:rangeIncludes sc:Number .
+hazcr:magnitudeType a rdf:Property ; rdfs:label "magnitudeType" ;
+    rdfs:comment "Magnitude scale (ml, mw, md) or size descriptor (e.g. landslide volume class)." ; sc:rangeIncludes sc:Text .
+hazcr:triggeredBy a rdf:Property ; rdfs:label "triggeredBy" ;
+    rdfs:comment "The event or forcing that triggered this event (e.g. an atmospheric-river storm triggering a debris flow)." ; sc:rangeIncludes hazcr:HazardEvent, sc:URL .
+hazcr:labelMethod a rdf:Property ; rdfs:label "labelMethod" ;
+    rdfs:comment "How the label was produced: manual_pick, model_detection, field_survey, remote_sensing, catalog_import." ; sc:rangeIncludes sc:Text .
+hazcr:catalogSource a rdf:Property ; rdfs:label "catalogSource" ;
+    rdfs:comment "The authoritative catalog the events came from (e.g. USGS ComCat)." ; sc:rangeIncludes sc:URL, sc:CreativeWork .
+
+# --- Multi-sensor datacube properties ---
+
+hazcr:sensorModality a rdf:Property ; rdfs:label "sensorModality" ;
+    rdfs:comment "Sensor modality of a datacube group: seismic, geodetic, hydrologic, meteorologic, remote_sensing, geotechnical." ; sc:rangeIncludes sc:Text .
+hazcr:groupPath a rdf:Property ; rdfs:label "groupPath" ;
+    rdfs:comment "Path of the group inside the store, e.g. /prism." ; sc:rangeIncludes sc:Text .
+hazcr:timeDimension a rdf:Property ; rdfs:label "timeDimension" ;
+    rdfs:comment "Name of the group's time dimension (time, or e.g. prism_time when native cadences are preserved)." ; sc:rangeIncludes sc:Text .
+hazcr:timeAlignment a rdf:Property ; rdfs:label "timeAlignment" ;
+    rdfs:comment "native (each sensor keeps its own cadence) or resampled (merged onto a common time axis)." ; sc:rangeIncludes sc:Text .
+hazcr:aoiGeometry a rdf:Property ; rdfs:label "aoiGeometry" ;
+    rdfs:comment "The area-of-interest polygon the cube was clipped to." ; sc:rangeIncludes sc:URL, sc:GeoShape .
+hazcr:stagingTool a rdf:Property ; rdfs:label "stagingTool" ;
+    rdfs:comment "Tool and version that produced the cube, e.g. gaia-cli 0.1." ; sc:rangeIncludes sc:SoftwareApplication, sc:Text .
+hazcr:stagingCommand a rdf:Property ; rdfs:label "stagingCommand" ;
+    rdfs:comment "Reproducible invocation that produced the cube." ; sc:rangeIncludes sc:Text .

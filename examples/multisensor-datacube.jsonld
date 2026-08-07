@@ -1,0 +1,104 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "geocr": "http://mlcommons.org/croissant/geo/",
+    "hazcr": "https://gaia-hazlab.github.io/geocroissant-hazards/",
+    "dct": "http://purl.org/dc/terms/",
+    "conformsTo": "dct:conformsTo"
+  },
+  "@type": "Dataset",
+  "name": "skagit-ar-2025-12-datacube",
+  "description": "Multi-sensor datacube for the Skagit basin December 2025 atmospheric-river event: PRISM daily precipitation, HRRR hourly analysis, and Synoptic in-situ station timeseries, clipped to the basin AOI and staged to Zarr by gaia-cli.",
+  "conformsTo": [
+    "http://mlcommons.org/croissant/1.1",
+    "http://mlcommons.org/croissant/geo/1.0",
+    "https://gaia-hazlab.github.io/geocroissant-hazards/0.1"
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://github.com/gaia-hazlab/gaia-cli",
+  "creator": { "@type": "Organization", "name": "GAIA Hazlab, University of Washington" },
+  "datePublished": "2026-08-07",
+  "version": "0.1.0",
+  "isLiveDataset": false,
+  "geocr:coordinateReferenceSystem": "EPSG:4326",
+  "geocr:temporalResolution": "PT1H",
+  "spatialCoverage": {
+    "@type": "Place",
+    "geo": { "@type": "GeoShape", "box": "48.3 -122.0 49.2 -120.7" }
+  },
+  "temporalCoverage": "2025-12-01/2025-12-20",
+  "hazcr:aoiGeometry": "https://raw.githubusercontent.com/DSHydro/skagit-met/refs/heads/main/data/GIS/SkagitBoundary.json",
+  "hazcr:stagingTool": "gaia-cli 0.1",
+  "hazcr:stagingCommand": "gaia stage all -i SkagitBoundary.json -s 2025-12-01 -e 2025-12-20 -o s3://cresst/scratch/skagit-test.zarr",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "skagit-test.zarr",
+      "name": "skagit-test.zarr",
+      "description": "Zarr store holding an xarray DataTree with one group per sensor product.",
+      "contentUrl": "s3://cresst/scratch/skagit-test.zarr",
+      "encodingFormat": "application/vnd+zarr",
+      "dataType": "hazcr:SensorDatacube"
+    }
+  ],
+  "cr:recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "prism",
+      "description": "PRISM daily precipitation, reprojected to EPSG:4326 and clipped to the AOI.",
+      "hazcr:sensorModality": "meteorologic",
+      "hazcr:groupPath": "/prism",
+      "hazcr:timeDimension": "prism_time",
+      "hazcr:timeAlignment": "native",
+      "cr:field": [
+        {
+          "@type": "cr:Field", "@id": "prism/precipitation",
+          "description": "Daily precipitation accumulation.",
+          "cr:dataType": "sc:Number",
+          "unitText": "mm"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "hrrr",
+      "description": "HRRR analysis precipitation converted to hourly accumulation.",
+      "hazcr:sensorModality": "meteorologic",
+      "hazcr:groupPath": "/hrrr",
+      "hazcr:timeDimension": "time",
+      "hazcr:timeAlignment": "native",
+      "cr:field": [
+        {
+          "@type": "cr:Field", "@id": "hrrr/precipitation",
+          "description": "Hourly precipitation accumulation.",
+          "cr:dataType": "sc:Number",
+          "unitText": "mm"
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "synoptic",
+      "description": "In-situ station precipitation resampled to uniform hourly timeseries (xvec vector cube).",
+      "hazcr:sensorModality": "hydrologic",
+      "hazcr:groupPath": "/synoptic",
+      "hazcr:timeDimension": "time",
+      "hazcr:timeAlignment": "resampled",
+      "cr:field": [
+        {
+          "@type": "cr:Field", "@id": "synoptic/precipitation",
+          "description": "Hourly station precipitation.",
+          "cr:dataType": "sc:Number",
+          "unitText": "mm"
+        },
+        {
+          "@type": "cr:Field", "@id": "synoptic/station",
+          "description": "Station identifier.",
+          "cr:dataType": "sc:Text"
+        }
+      ]
+    }
+  ]
+}

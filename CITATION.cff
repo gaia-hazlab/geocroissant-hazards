@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this vocabulary, please cite it as below."
+title: "GeoCroissant-Hazards: an extension vocabulary for geohazard ML datasets"
+version: "0.1"
+date-released: "2026-08-07"
+url: "https://github.com/gaia-hazlab/geocroissant-hazards"
+authors:
+  - name: "GAIA Hazlab, University of Washington"
+license: CC-BY-4.0

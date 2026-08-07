@@ -1,0 +1,128 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "geocr": "http://mlcommons.org/croissant/geo/",
+    "hazcr": "https://gaia-hazlab.github.io/geocroissant-hazards/",
+    "dct": "http://purl.org/dc/terms/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "dataType": { "@id": "cr:dataType", "@type": "@vocab" },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "recordSet": "cr:recordSet",
+    "source": "cr:source"
+  },
+  "@type": "Dataset",
+  "name": "gaia-pnw-surface-events",
+  "description": "Seismic waveforms of surface events (landslides, debris flows, rockfalls) and background noise recorded by Pacific Northwest networks, in SeisBench format, for training surface-event detectors.",
+  "conformsTo": [
+    "http://mlcommons.org/croissant/1.1",
+    "http://mlcommons.org/croissant/geo/1.0",
+    "https://gaia-hazlab.github.io/geocroissant-hazards/0.1"
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://github.com/gaia-hazlab/gaia-landslides-detect",
+  "creator": { "@type": "Organization", "name": "GAIA Hazlab, University of Washington" },
+  "datePublished": "2026-08-07",
+  "version": "0.1.0",
+  "geocr:coordinateReferenceSystem": "EPSG:4326",
+  "spatialCoverage": {
+    "@type": "Place",
+    "geo": { "@type": "GeoShape", "box": "45.0 -125.0 49.5 -116.5" }
+  },
+  "temporalCoverage": "2001-01-01/2026-01-01",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "waveforms.hdf5",
+      "name": "waveforms.hdf5",
+      "description": "Waveform traces, SeisBench convention.",
+      "contentUrl": "https://example.org/gaia-pnw-surface-events/waveforms.hdf5",
+      "encodingFormat": "application/x-hdf5",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "metadata.csv",
+      "name": "metadata.csv",
+      "description": "Per-trace metadata, SeisBench category_parameter_unit column schema.",
+      "contentUrl": "https://example.org/gaia-pnw-surface-events/metadata.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "traces",
+      "dataType": "hazcr:SeismicWaveformSet",
+      "key": { "@id": "traces/trace_name" },
+      "hazcr:seisbenchCompatible": true,
+      "hazcr:samplingRateHz": 100,
+      "hazcr:componentOrder": "ZNE",
+      "hazcr:dimensionOrder": "CW",
+      "hazcr:instrumentMetadata": "https://service.iris.edu/fdsnws/station/1/",
+      "field": [
+        {
+          "@type": "cr:Field", "@id": "traces/trace_name",
+          "dataType": "sc:Text",
+          "source": { "fileObject": { "@id": "metadata.csv" }, "extract": { "column": "trace_name" } }
+        },
+        {
+          "@type": "cr:Field", "@id": "traces/network",
+          "dataType": ["sc:Text", "hazcr:networkCode"],
+          "source": { "fileObject": { "@id": "metadata.csv" }, "extract": { "column": "station_network_code" } }
+        },
+        {
+          "@type": "cr:Field", "@id": "traces/station",
+          "dataType": ["sc:Text", "hazcr:stationCode"],
+          "source": { "fileObject": { "@id": "metadata.csv" }, "extract": { "column": "station_code" } }
+        },
+        {
+          "@type": "cr:Field", "@id": "traces/category",
+          "dataType": ["sc:Text", "hazcr:traceCategory", "cr:Label"],
+          "source": { "fileObject": { "@id": "metadata.csv" }, "extract": { "column": "trace_category" } }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "events",
+      "dataType": "hazcr:HazardEvent",
+      "key": { "@id": "events/source_id" },
+      "hazcr:labelMethod": "manual_pick",
+      "hazcr:catalogSource": "https://earthquake.usgs.gov/data/comcat/",
+      "field": [
+        {
+          "@type": "cr:Field", "@id": "events/source_id",
+          "dataType": "sc:Text",
+          "source": { "fileObject": { "@id": "metadata.csv" }, "extract": { "column": "source_id" } }
+        },
+        {
+          "@type": "cr:Field", "@id": "events/event_type",
+          "dataType": ["sc:Text", "hazcr:eventType"],
+          "source": { "fileObject": { "@id": "metadata.csv" }, "extract": { "column": "source_type" } }
+        },
+        {
+          "@type": "cr:Field", "@id": "events/origin_time",
+          "dataType": ["sc:DateTime", "hazcr:originTime"],
+          "source": { "fileObject": { "@id": "metadata.csv" }, "extract": { "column": "source_origin_time" } }
+        },
+        {
+          "@type": "cr:Field", "@id": "events/latitude",
+          "dataType": ["sc:Number", "hazcr:sourceLatitudeDeg"],
+          "source": { "fileObject": { "@id": "metadata.csv" }, "extract": { "column": "source_latitude_deg" } }
+        },
+        {
+          "@type": "cr:Field", "@id": "events/longitude",
+          "dataType": ["sc:Number", "hazcr:sourceLongitudeDeg"],
+          "source": { "fileObject": { "@id": "metadata.csv" }, "extract": { "column": "source_longitude_deg" } }
+        }
+      ]
+    }
+  ]
+}
